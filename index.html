@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leavr — Prove you can leave</title>
+<style>
+:root{--bg:#07090d;--panel:#0e1219;--panel2:#121926;--line:#1f2a3a;--txt:#eef3f8;--mut:#8fa1b3;--acc:#ffb454;--acc2:#2dd4bf;--bad:#fb7185;--ok:#34d399;--warn:#fbbf24}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:radial-gradient(1000px 500px at 85% -10%,rgba(45,212,191,.14),transparent 60%),radial-gradient(800px 450px at -10% 0,rgba(255,180,84,.12),transparent 55%),var(--bg);color:var(--txt)}
+a{color:var(--acc2)} .wrap{max-width:1120px;margin:0 auto;padding:0 20px 64px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.logo{font-size:26px;font-weight:800;letter-spacing:-.5px}.logo i{color:var(--acc);font-style:normal}
+.pill{border:1px solid var(--line);border-radius:99px;padding:6px 12px;color:var(--mut);font-size:12.5px}
+.hero{padding:34px 0 8px;max-width:760px}
+.eyebrow{color:var(--acc2);font-weight:700;letter-spacing:.14em;font-size:12px;text-transform:uppercase}
+h1{font-size:clamp(38px,6vw,62px);line-height:1.02;letter-spacing:-1.5px;margin:12px 0}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);font-size:18px;line-height:1.55;margin:0}
+.grid{display:grid;grid-template-columns:360px 1fr;gap:18px;margin-top:28px}@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.card h3{margin:0 0 4px;font-size:15px}.hint{color:var(--mut);font-size:13px;margin:0 0 14px;line-height:1.45}
+.vendor{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:#0b0f16;border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:13px 14px;margin:8px 0;cursor:pointer;font-size:15px}
+.vendor small{display:block;color:var(--mut);margin-top:2px}
+.vendor.sel{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
+.vendor .tag{font-size:11px;color:var(--acc);border:1px solid rgba(255,180,84,.4);padding:3px 8px;border-radius:99px;white-space:nowrap}
+label{font-size:13px;color:var(--mut);display:block;margin:16px 0 6px}
+input[type=range]{width:100%;accent-color:var(--acc)}
+#die{width:100%;margin-top:18px;background:linear-gradient(90deg,#fb7185,#f43f5e);color:#fff;border:0;border-radius:13px;padding:16px;font-size:16.5px;font-weight:800;cursor:pointer;box-shadow:0 10px 30px rgba(244,63,94,.35)}
+#die:disabled{opacity:.55;cursor:wait}
+.ghost{background:#0b0f16;color:var(--txt);border:1px solid var(--line);border-radius:11px;padding:11px 14px;cursor:pointer;font-size:14px;font-weight:600}
+.ghost:hover{border-color:var(--acc2)}
+.steps{margin-top:16px}.step{display:flex;gap:11px;align-items:center;padding:7px 0;color:var(--mut);font-size:14.5px}
+.dot{width:23px;height:23px;flex:none;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:12px}
+.step.run{color:var(--txt)}.step.run .dot{border-color:var(--acc);color:var(--acc);animation:pulse 1s infinite}
+.step.done{color:var(--txt)}.step.done .dot{border-color:var(--ok);color:var(--ok)}
+@keyframes pulse{50%{transform:scale(1.18)}}
+.top{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.donut{position:relative;width:168px;height:168px;flex:none}
+.donut svg{transform:rotate(-90deg)}
+.donut .num{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.donut .num b{font-size:42px;letter-spacing:-1px}.donut .num span{display:block;color:var(--mut);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
+.verdict{flex:1;min-width:220px}.verdict h2{margin:0 0 6px;font-size:24px;letter-spacing:-.4px}.verdict p{color:var(--mut);line-height:1.55;margin:0}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}@media(max-width:560px){.kpis{grid-template-columns:1fr}}
+.kpi{background:#0b0f16;border:1px solid var(--line);border-radius:13px;padding:14px}
+.kpi b{font-size:21px;display:block}.kpi span{color:var(--mut);font-size:12.5px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 6px}
+.tab{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:99px;padding:8px 15px;cursor:pointer;font-weight:600;font-size:14px}
+.tab.sel{color:#0b0f16;background:var(--acc);border-color:var(--acc)}
+.cat{padding:11px 0;border-bottom:1px solid var(--line)}.cat:last-child{border:0}
+.cat .r{display:flex;justify-content:space-between;font-size:14.5px;margin-bottom:6px}.cat .r span:last-child{color:var(--mut)}
+.mini{height:7px;background:#0b0f16;border-radius:99px;overflow:hidden}.mini i{display:block;height:100%;border-radius:99px;transition:width .7s}
+ul{margin:8px 0;padding-left:19px;color:#c3d0dd;line-height:1.65;font-size:14.5px}
+.alert{display:none;background:rgba(251,191,36,.09);border:1px solid rgba(251,191,36,.55);color:#fde68a;border-radius:13px;padding:14px 16px;margin-top:18px;line-height:1.5;font-size:14.5px}
+.receipt{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;white-space:pre-wrap;background:#0b0f16;border:1px dashed #33445c;border-radius:13px;padding:16px;color:#c7d5e2;line-height:1.6}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.compare{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:18px}@media(max-width:860px){.compare{grid-template-columns:1fr}}
+.compare .card{padding:18px}.compare h4{margin:0 0 8px}.compare p{color:var(--mut);line-height:1.55;font-size:14.5px;margin:0}
+.compare .hot{border-color:rgba(255,180,84,.6)}
+.foot{color:var(--mut);font-size:13px;margin-top:26px;line-height:1.6}
+.hidden{display:none!important}
+</style></head><body><div class="wrap">
+<nav><div class="logo">Leavr<i>.</i></div><div class="pill">Markovski Systems · demo fixture data</div></nav>
+
+<section class="hero">
+ <div class="eyebrow">Continuous vendor-exit rehearsal</div>
+ <h1>Before you enter,<br><em>prove you can leave.</em></h1>
+ <p class="sub">An export button is not an exit. Leavr rehearses leaving your critical vendors on a schedule — export, neutral rebuild, workflow replay — then scores what survived, prices the rebuild, and signs the receipt.</p>
+</section>
+
+<div class="grid">
+ <div class="card">
+  <h3>1 · Choose a critical vendor</h3>
+  <p class="hint">Illustrative fixtures modelled on common enterprise systems — not tests of those vendors. In production Leavr connects read-only through documented export/API paths.</p>
+  <div id="vendors"></div>
+  <label for="rate">Rebuild engineer rate — <b id="rateVal" style="color:var(--txt)">$150/hr</b></label>
+  <input type="range" id="rate" min="80" max="300" step="10" value="150">
+  <button id="die">☠&nbsp; Vendor dies tomorrow</button>
+  <div class="steps" id="steps"></div>
+ </div>
+
+ <div class="card" id="panel">
+  <div id="empty">
+   <h3>2 · Run the rehearsal</h3>
+   <p class="hint" style="font-size:15px">Press the button. Leavr pulls the export, rebuilds it somewhere the vendor doesn't control, replays real workflows, and tells you — with a number — whether you could actually leave.</p>
+   <ul>
+    <li>What survives the export, category by category</li>
+    <li>Which workflows still work on the neutral rebuild</li>
+    <li>What rebuilding the rest costs, in hours and dollars</li>
+    <li>A signed receipt for boards, auditors and renewals</li>
+   </ul>
+  </div>
+  <div id="result" class="hidden">
+   <div class="top">
+    <div class="donut">
+     <svg width="168" height="168"><circle cx="84" cy="84" r="72" fill="none" stroke="#1f2a3a" stroke-width="14"/>
+     <circle id="ring" cx="84" cy="84" r="72" fill="none" stroke="url(#g)" stroke-width="14" stroke-linecap="round" stroke-dasharray="452" stroke-dashoffset="452" style="transition:stroke-dashoffset .9s"/>
+     <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb454"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient></defs></svg>
+     <div class="num"><div><b id="score">–</b><span>exit score</span></div></div>
+    </div>
+    <div class="verdict"><h2 id="verdictTitle"></h2><p id="verdict"></p><div style="margin-top:14px"><div style="color:var(--mut);font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px">Exit score — last 12 rehearsals</div><svg id="spark" width="100%" height="54" viewBox="0 0 320 54" preserveAspectRatio="none"></svg><div id="sparkNote" style="color:var(--mut);font-size:12.5px"></div></div></div>
+   </div>
+   <div class="kpis">
+    <div class="kpi"><b id="kPrice">–</b><span>estimated rebuild cost</span></div>
+    <div class="kpi"><b id="kHours">–</b><span>engineer-hours to rebuild</span></div>
+    <div class="kpi"><b id="kReplay">–</b><span>workflows passing on rebuild</span></div>
+   </div>
+   <p id="renewal" style="color:var(--mut);line-height:1.55;margin:16px 0 0"></p><div class="alert" id="alert"></div>
+   <div class="tabs" id="tabs">
+    <button class="tab sel" data-t="cats">What survived</button>
+    <button class="tab" data-t="missing">What's missing</button>
+    <button class="tab" data-t="replay">Workflow replay</button>
+    <button class="tab" data-t="receipt">Signed receipt</button>
+   </div>
+   <div id="tab-cats"></div>
+   <div id="tab-missing" class="hidden"><ul id="missing"></ul></div>
+   <div id="tab-replay" class="hidden"><ul id="replay"></ul></div>
+   <div id="tab-receipt" class="hidden"><div class="receipt" id="receipt"></div></div>
+   <div class="btns">
+    <button class="ghost" id="drift">⚠ Simulate silent export-format change</button>
+    <button class="ghost" id="download">Download receipt</button>
+    <button class="ghost" id="copy">Copy receipt</button>
+    <button class="ghost" id="board">Copy board one-liner</button>
+    <button class="ghost" id="reset">Reset</button>
+   </div>
+  </div>
+ </div>
+</div>
+
+<div class="compare">
+ <div class="card"><h4>📄 Paper exit plan</h4><p>Documented, untested. DORA requires exit strategies to be <b style="color:var(--txt)">sufficiently tested</b> — a plan nobody rehearsed is weak evidence when a supervisor asks.</p></div>
+ <div class="card"><h4>🧑‍💼 Manual exit exercise</h4><p>Specialists rebuild from an escrow deposit, from around <b style="color:var(--txt)">$12,000 per exercise</b>. Real proof — episodic, escrow-based, and stale the day the vendor changes its export.</p></div>
+ <div class="card hot"><h4>⚡ Leavr</h4><p>Continuous, automated, customer-side rehearsal of your <b style="color:var(--txt)">live</b> SaaS vendors. Score over time, drift alerts, signed receipt — no escrow deposit required.</p></div>
+</div>
+
+<p class="foot">Demo fixture data — every score is computed live from the fixture in your browser, not borrowed statistics.
+Built for DORA Article 28(8) and APRA CPS 230 tested-exit evidence. Leavr by Markovski Systems.</p>
+</div>
+<script>
+// [category, weight, liveItems, survivedExport, missingExamples, rebuildHoursPerMissingItem]
+const FIXTURES={
+ crm:{name:"CRM — Salesforce-style",desc:"Customer records · sales pipeline · illustrative fixture",hist:[63,62,61,61,59,58,57,55,54,53,52,51],tag:"CRITICAL",cats:[
+  ["Customer records",25,12480,12480,[],0],
+  ["Attachments & files",10,3210,2890,["320 attachments exported as dead links"],0.02],
+  ["Custom fields",10,46,38,["8 custom fields flattened to plain text"],1.5],
+  ["Automations & workflows",20,37,4,["33 automations not exported at all","Lead-routing rules lost","SLA timers lost"],6],
+  ["Permissions & roles",15,28,9,["19 role definitions missing","Field-level permissions lost"],4],
+  ["Dashboards & reports",10,54,11,["43 dashboards not exported"],3],
+  ["Approval chains",10,16,0,["All 16 approval chains lost"],5]],
+  replay:[["Create customer record",true],["Route new lead by territory",false],["Manager approval over $10k",false],["Rep denied edit on locked account",false],["Daily pipeline dashboard",false]]},
+ hr:{name:"HR — Workday-style",desc:"People · payroll · leave · illustrative fixture",hist:[66,65,65,64,63,63,62,61,61,60,60,60],tag:"CRITICAL",cats:[
+  ["Employee records",25,842,842,[],0],
+  ["Payroll history",15,60,60,[],0],
+  ["Documents & contracts",10,1690,1402,["288 signed contracts exported as broken links"],0.05],
+  ["Leave & accrual rules",20,23,6,["17 accrual rules not exported"],5],
+  ["Permissions & roles",15,19,7,["12 role definitions missing"],4],
+  ["Reports",5,31,9,["22 reports not exported"],2],
+  ["Approval chains",10,12,0,["All 12 approval chains lost"],5]],
+  replay:[["Onboard new employee",true],["Accrue annual leave",false],["Manager approves leave",false],["Payroll sees salary, manager doesn't",false]]},
+ help:{name:"Helpdesk — ServiceNow-style",desc:"Support tickets · SLAs · illustrative fixture",hist:[57,56,55,54,53,52,51,50,50,49,48,48],tag:"MATERIAL",cats:[
+  ["Tickets & history",25,58210,58210,[],0],
+  ["Attachments",10,9100,8300,["800 attachments missing from export"],0.01],
+  ["Macros & automations",20,88,12,["76 macros/automations lost"],2],
+  ["SLA policies",15,14,3,["11 SLA policies not exported"],4],
+  ["Permissions & groups",15,22,10,["12 group definitions missing"],3],
+  ["Dashboards",5,27,6,["21 dashboards not exported"],2],
+  ["Approval chains",10,9,0,["All 9 approval chains lost"],5]],
+  replay:[["Create ticket",true],["Auto-assign by category",false],["SLA breach alert fires",false],["Customer sees only own tickets",true]]}
+};
+const $=id=>document.getElementById(id);
+let selected="crm",drifted=false,lastReceipt="";
+function survived(cat,surv){
+ if(!drifted)return surv;
+ if(cat.startsWith("Attachments")||cat.startsWith("Documents"))return Math.floor(surv*0.4);
+ if(cat.startsWith("Custom fields"))return 0;
+ return surv;
+}
+function compute(f){
+ let score=0,hours=0,missing=[];
+ for(const [cat,w,live,surv,miss,h] of f.cats){
+  const s=survived(cat,surv);
+  score+=w*(live?s/live:1); hours+=(live-s)*h; missing.push(...miss);
+ }
+ if(drifted)missing.push("Export format changed silently: attachment links now expire within 1 hour");
+ return {score:Math.round(score),hours:Math.round(hours),missing};
+}
+function hash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h.toString(16).padStart(8,"0");}
+const STEPS=["Pulling scheduled export (read-only)","Inventorying export vs live system","Rebuilding into neutral environment","Replaying workflows on the rebuild","Scoring completeness & pricing the rebuild","Signing exit-readiness receipt"];
+function renderVendors(){
+ $("vendors").innerHTML=Object.entries(FIXTURES).map(([k,f])=>
+  `<button class="vendor ${k===selected?"sel":""}" data-v="${k}"><span><b>${f.name}</b><small>${f.desc}</small></span><span class="tag">${f.tag}</span></button>`).join("");
+ document.querySelectorAll(".vendor").forEach(b=>b.onclick=()=>{selected=b.dataset.v;renderVendors();
+  if(!$("result").classList.contains("hidden"))show();});
+}
+function renderSteps(active){
+ $("steps").innerHTML=STEPS.map((s,i)=>
+  `<div class="step ${i<active?"done":i===active?"run":""}"><div class="dot">${i<active?"✓":i+1}</div>${s}</div>`).join("");
+}
+async function run(){
+ drifted=false;$("alert").style.display="none";$("die").disabled=true;
+ $("empty").classList.remove("hidden");$("result").classList.add("hidden");
+ for(let i=0;i<=STEPS.length;i++){renderSteps(i);await new Promise(r=>setTimeout(r,430));}
+ show(true);$("die").disabled=false;
+}
+function countUp(el,to,fmt){const t0=performance.now();function f(t){const k=Math.min(1,(t-t0)/800);el.textContent=fmt(Math.round(to*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(f);}requestAnimationFrame(f);}
+function show(animate){
+ const f=FIXTURES[selected],rate=+$("rate").value,{score,hours,missing}=compute(f);
+ const passed=f.replay.filter(r=>r[1]).length;
+ $("empty").classList.add("hidden");$("result").classList.remove("hidden");
+ if(animate)countUp($("score"),score,v=>v+"%");else $("score").textContent=score+"%";
+ $("ring").style.strokeDashoffset=452-(452*score/100);
+ $("verdictTitle").textContent=score>=85?"You could leave.":score>=60?"Your data can leave. Your system can't.":"You cannot leave cleanly today.";
+ $("verdict").textContent=score>=85?"Minor rebuild work only — this vendor is genuinely exitable."
+  :score>=60?"Records export fine, but the behaviour — automations, permissions, approvals — must be rebuilt by hand. That's the gap paper plans never show."
+  :"Most operational context does not survive export. Without rehearsal, you'd find this out during the incident, not before it.";
+ if(animate)countUp($("kPrice"),hours*rate,v=>"$"+v.toLocaleString());else $("kPrice").textContent="$"+(hours*rate).toLocaleString();
+ $("renewal").innerHTML="🤝 <b style=\"color:var(--txt)\">Renewal leverage:</b> walk in knowing leaving costs <b style=\"color:var(--txt)\">$"+(hours*rate).toLocaleString()+" and "+hours.toLocaleString()+" hours</b> — or negotiate blind. Leavr puts the number on the table.";
+ $("kHours").textContent=hours.toLocaleString()+" hrs";
+ $("kReplay").textContent=passed+" / "+f.replay.length;
+ $("tab-cats").innerHTML=f.cats.map(([cat,w,live,surv])=>{
+  const s=survived(cat,surv),pct=Math.round(100*s/live);
+  const col=pct>=90?"var(--ok)":pct>=50?"var(--warn)":"var(--bad)";
+  return `<div class="cat"><div class="r"><span>${cat}</span><span>${s.toLocaleString()} / ${live.toLocaleString()} · ${pct}%</span></div><div class="mini"><i style="width:${pct}%;background:${col}"></i></div></div>`;}).join("");
+ $("missing").innerHTML=missing.length?missing.map(m=>`<li>${m}</li>`).join(""):"<li>Nothing material missing.</li>";
+ $("replay").innerHTML=f.replay.map(([t,ok])=>`<li>${ok?"✅":"❌"} <b>${t}</b> — ${ok?"passed on the neutral rebuild":"FAILED: behaviour did not survive export"}</li>`).join("");
+ const hist=drifted?[...f.hist,score]:f.hist;
+ const mn=Math.min(...hist)-4,mx=Math.max(...hist)+4;
+ const pts=hist.map((v,i)=>`${(i/(hist.length-1))*316+2},${50-((v-mn)/(mx-mn))*44}`).join(" ");
+ $("spark").innerHTML=`<polyline points="${pts}" fill="none" stroke="${drifted?"var(--bad)":"var(--acc)"}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="${316+2}" cy="${50-((hist[hist.length-1]-mn)/(mx-mn))*44}" r="4" fill="${drifted?"var(--bad)":"var(--acc)"}"/>`;
+ $("sparkNote").textContent=drifted?`Score fell to ${score}% after the silent format change — drift alert fired.`:`Trending down ${hist[0]}% → ${score}% over 12 rehearsals. Nobody notices decay without rehearsing.`;
+ const body=`LEAVR EXIT-READINESS RECEIPT\nVendor: ${f.name} (demo fixture)\nDate: ${new Date().toISOString().slice(0,10)}\nExit completeness: ${score}%\nWorkflow replay: ${passed}/${f.replay.length} passed\nRebuild estimate: ${hours} engineer-hours / $${(hours*rate).toLocaleString()} @ $${rate}/hr\nMissing: ${missing.join("; ")||"none"}\nDrift detected: ${drifted?"YES — export format changed":"no"}`;
+ lastReceipt=body+`\nSignature: leavr-demo-${hash(body)}`;
+ $("receipt").textContent=lastReceipt;
+}
+$("die").onclick=run;
+$("rate").oninput=()=>{$("rateVal").textContent="$"+$("rate").value+"/hr";
+ if(!$("result").classList.contains("hidden"))show();};
+$("tabs").addEventListener("click",e=>{
+ const b=e.target.closest(".tab");if(!b)return;
+ document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("sel",t===b));
+ ["cats","missing","replay","receipt"].forEach(t=>$("tab-"+t).classList.toggle("hidden",t!==b.dataset.t));
+});
+$("drift").onclick=()=>{drifted=true;const a=$("alert");a.style.display="block";
+ a.innerHTML="⚠ <b>Drift alert.</b> The vendor silently changed its export format — attachment links now expire and custom fields vanished. Your exit score dropped without anyone telling you. This is why rehearsal is continuous, not annual.";
+ show();a.scrollIntoView({behavior:"smooth",block:"center"});};
+$("download").onclick=()=>{const b=new Blob([lastReceipt],{type:"text/plain"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="leavr-receipt.txt";a.click();};
+$("copy").onclick=async e=>{try{await navigator.clipboard.writeText(lastReceipt);e.target.textContent="Copied ✓";}
+ catch(_){e.target.textContent="Copy blocked — use Download";}setTimeout(()=>e.target.textContent="Copy receipt",1800);};
+$("board").onclick=async e=>{const f=FIXTURES[selected],rate=+$("rate").value,{score,hours}=compute(f);const passed=f.replay.filter(r=>r[1]).length;const line=`Exit rehearsal ${new Date().toISOString().slice(0,10)}: ${f.name} scored ${score}%, rebuild $${(hours*rate).toLocaleString()} / ${hours} hrs, ${passed}/${f.replay.length} workflows pass on neutral rebuild. Signed receipt on file.`;try{await navigator.clipboard.writeText(line);e.target.textContent="Copied ✓";}catch(_){e.target.textContent="Copy blocked";}setTimeout(()=>e.target.textContent="Copy board one-liner",1800);};
+$("reset").onclick=()=>{drifted=false;$("alert").style.display="none";$("steps").innerHTML="";
+ $("result").classList.add("hidden");$("empty").classList.remove("hidden");};
+renderVendors();
+</script></body></html>
