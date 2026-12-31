@@ -1,3 +1,5 @@
+<p align="center"><img src="logo.svg" alt="Leavr logo" width="340"></p>
+
 # Leavr
 
 **Before you enter, prove you can leave. Then keep proving it.**
