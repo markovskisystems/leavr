@@ -39,7 +39,7 @@ modelled on common enterprise systems; they are not tests of those vendors.
 Concept + demo. Validation in progress: buyer conversations and a first
 pilot before building beyond the demo. Separate product from the
 [Agent Referee](https://github.com/markovskisystems/scopr) (Scopr +
-CyberGuard) — different problem, buyer and market.
+Tripwr) — different problem, buyer and market.
 
 ## Licence
 
